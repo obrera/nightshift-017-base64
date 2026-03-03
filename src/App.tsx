@@ -3,7 +3,7 @@ import './App.css'
 
 function decodeBase64(value: string): string {
   if (value.trim() === '') {
-    return ''
+    return '—'
   }
 
   try {
@@ -33,29 +33,31 @@ export default function App() {
       <h1>Base64 Buddy</h1>
       <p>Encode and decode Base64 right in your browser.</p>
 
-      <section className="card">
-        <h2>Text → Base64</h2>
-        <textarea
-          value={plainText}
-          onChange={(event) => {
-            setPlainText(event.target.value)
-          }}
-          rows={6}
-        />
-        <output>{encoded}</output>
-      </section>
+      <section className="layout">
+        <article className="card">
+          <h2>Text → Base64</h2>
+          <textarea
+            onChange={(event) => {
+              setPlainText(event.target.value)
+            }}
+            rows={6}
+            value={plainText}
+          />
+          <output>{encoded || '—'}</output>
+        </article>
 
-      <section className="card">
-        <h2>Base64 → Text</h2>
-        <textarea
-          value={base64Text}
-          onChange={(event) => {
-            setBase64Text(event.target.value)
-          }}
-          rows={6}
-          placeholder="SGVsbG8gd29ybGQ="
-        />
-        <output>{decoded}</output>
+        <article className="card">
+          <h2>Base64 → Text</h2>
+          <textarea
+            onChange={(event) => {
+              setBase64Text(event.target.value)
+            }}
+            placeholder="SGVsbG8gd29ybGQ="
+            rows={6}
+            value={base64Text}
+          />
+          <output>{decoded}</output>
+        </article>
       </section>
     </main>
   )
